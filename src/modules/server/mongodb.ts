@@ -2,7 +2,6 @@
 import 'server-only';
 import { User } from '@authapex/core';
 import { getServerState } from '@/modules/server/serverState';
-import { USER_SERVICE } from '@/consts';
 
 export interface DbUpdateResult {
   success: boolean;
@@ -33,7 +32,7 @@ export async function insertSession({
     const db = serverState.mongoClient.db(serverState.mongoDbName);
     await db.collection('sessions').insertOne({ userId: user.userId, sessionId, expiresAt });
 
-    USER_SERVICE.addSessionToCache(sessionId, user);
+    getServerState().userService.addSessionToCache(sessionId, user);
 
     return { success: true };
   } catch {
@@ -61,7 +60,7 @@ export async function insertOrUpdateUserData({ user }: { user: User }): Promise<
 
 export async function getUserBySession(sessionId: string): Promise<User | null> {
   try {
-    const cachedUser = USER_SERVICE.getUserFromCacheBySessionId(sessionId);
+    const cachedUser = getServerState().userService.getUserFromCacheBySessionId(sessionId);
     if (cachedUser) {
       return cachedUser;
     }
@@ -78,7 +77,7 @@ export async function getUserBySession(sessionId: string): Promise<User | null> 
       return null;
     }
 
-    USER_SERVICE.addSessionToCache(session.userId, userData.user);
+    getServerState().userService.addSessionToCache(session.userId, userData.user);
 
     return {
       userId: userData.userId,

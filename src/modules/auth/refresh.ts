@@ -1,6 +1,6 @@
 import { isAfter, addWeeks } from 'date-fns';
 import { getAuth } from '@/modules/auth/getAuth';
-import { insertSession, invalidateSession } from '@/modules/server/mongo/mongodb';
+import { insertSession, invalidateSession } from '@/modules/server/mongodb';
 import { createSession, deleteSession } from '@/modules/server/session/session';
 
 export interface RefreshResult {

@@ -1,6 +1,6 @@
-# AuthApex Core
+# AuthApex NextJS
 
-A core authentification library for AuthApex platform.
+A NextJS authentification library for AuthApex platform.
 
 [![][npm-version]][npm-url] [![][gitlab-last-release]][npm-url] [![][npm-downloads]][npm-url]
 
@@ -20,8 +20,7 @@ The library requires the following environment variables:
 APP_NAME=sample-app
 APP_URL=http://127.0.0.1:5173
 
-JWT_SECRET=123456789
-JWT_EXPIRES_IN=7d
+SESSION_SECRET=123456789
 
 MONGODB_URI=mongodb://user:password@127.0.0.1:27017?retryWrites=true&w=majority
 MONGODB_DB_NAME=sample-app-db

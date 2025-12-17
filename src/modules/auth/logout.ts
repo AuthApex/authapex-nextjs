@@ -1,5 +1,5 @@
 import { getAuth } from '@/modules/auth/getAuth';
-import { invalidateSession } from '@/modules/server/mongo/mongodb';
+import { invalidateSession } from '@/modules/server/mongodb';
 import { deleteSession } from '@/modules/server/session/session';
 
 export async function logout(): Promise<void> {

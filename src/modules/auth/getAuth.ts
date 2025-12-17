@@ -1,17 +1,17 @@
 import { User } from '@authapex/core';
 import { getRawSession } from '@/modules/server/session/session';
-import { getUserBySession } from '@/modules/server/mongo/mongodb';
+import { getUserBySession } from '@/modules/server/mongodb';
 
 export type AuthResponse = AuthResponseLoggedOut | AuthResponseLoggedIn;
 
-interface AuthResponseLoggedOut {
+export interface AuthResponseLoggedOut {
   isAuth: false;
   sessionId: null;
   expiresAt: null;
   user: null;
 }
 
-interface AuthResponseLoggedIn {
+export interface AuthResponseLoggedIn {
   isAuth: true;
   sessionId: string;
   expiresAt: Date;
