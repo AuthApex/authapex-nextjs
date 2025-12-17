@@ -1,0 +1,42 @@
+name: Build and Deploy library to NPM Repository
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  id-token: write
+
+jobs:
+  build:
+    name: Build Application
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+      - run: npm ci
+      - run: npm run build
+      - uses: actions/upload-artifact@v6
+        with:
+          name: untracked-files
+          path: './dist'
+  publish:
+    name: Publish to NPM repository
+    runs-on: ubuntu-latest
+    needs: [build]
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+          registry-url: https://registry.npmjs.org/
+      - uses: actions/download-artifact@v7
+        with:
+          name: untracked-files
+          path: './dist'
+      - run: npm install -g npm@latest
+      - run: npm publish
+        working-directory: ./dist
