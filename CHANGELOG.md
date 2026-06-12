@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+## [0.2.0](https://github.com/AuthApex/authapex-nextjs/compare/v0.1.1...v0.2.0) (2026-06-12)
+
+
+### Bug Fixes
+
+* refactor server state initialization and update dependencies ([55cebca](https://github.com/AuthApex/authapex-nextjs/commit/55cebca04d2362c40f5efbb253c1e5b5a650cad9))
+
 ### 0.1.1 (2025-12-17)
 
 
