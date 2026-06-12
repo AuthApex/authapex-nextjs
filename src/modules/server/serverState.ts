@@ -29,17 +29,17 @@ export function getServerState(): ServerState {
       sessionSecret: new TextEncoder().encode(process.env.SESSION_SECRET),
       mongoClient: new MongoClient(process.env.MONGODB_URI, {}),
       mongoDbName: process.env.MONGODB_DB_NAME,
-      authorizationService: new AuthorizationService(
-        process.env.AUTH_URL ?? 'https://id.authapex.net',
-        process.env.APP_NAME,
-        process.env.APP_URL + '/api/auth',
-        process.env.AUTH_API_KEY
-      ),
-      userService: new UserService(
-        process.env.AUTH_URL ?? 'https://id.authapex.net',
-        process.env.APP_NAME,
-        process.env.AUTH_API_KEY
-      ),
+      authorizationService: new AuthorizationService({
+        authApi: process.env.AUTH_URL ?? 'https://id.authapex.net',
+        app: process.env.APP_NAME,
+        redirectUrl: process.env.APP_URL + '/api/auth',
+        apiKey: process.env.AUTH_API_KEY,
+      }),
+      userService: new UserService({
+        app: process.env.APP_NAME,
+        authApi: process.env.AUTH_URL ?? 'https://id.authapex.net',
+        apiKey: process.env.AUTH_API_KEY,
+      }),
     };
   }
   return globalThis.authApexServerState;
